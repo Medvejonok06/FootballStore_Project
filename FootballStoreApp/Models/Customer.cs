@@ -1,3 +1,4 @@
+// Описує модель клієнта для програми, де зберігаються його дані та список його замовлень (Orders)
 using System.Collections.Generic;
 
 namespace FootballStoreApp.Models

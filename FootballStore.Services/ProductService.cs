@@ -1,3 +1,5 @@
+// Реалізує бізнес-логіку для продуктів, використовуючи Generic Repository та AutoMapper, і надає методи для отримання, 
+// створення, оновлення та видалення продуктів із бази даних через EF Core
 using AutoMapper;
 using FootballStore.Data.Ef;
 using FootballStore.Data.Ef.Entities;
@@ -69,5 +71,38 @@ namespace FootballStore.Services
             
             return _mapper.Map<ProductDto>(entity);
         }
+
+        public async Task<ProductDto?> UpdateProductAsync(
+    int id,
+    ProductUpdateDto dto,
+    CancellationToken cancellationToken)
+{
+    var product = await _productRepository.GetByIdAsync(id, cancellationToken);
+    if (product == null)
+        return null;
+
+    product.Name = dto.Name;
+    product.Description = dto.Description;
+    product.Price = dto.Price;
+    product.StockQuantity = dto.StockQuantity;
+
+    await _productRepository.Context.SaveChangesAsync(cancellationToken);
+    return _mapper.Map<ProductDto>(product);
+}
+
+public async Task<bool> DeleteProductAsync(
+    int id,
+    CancellationToken cancellationToken)
+{
+    var product = await _productRepository.GetByIdAsync(id, cancellationToken);
+    if (product == null)
+        return false;
+
+    _productRepository.Context.Products.Remove(product);
+    await _productRepository.Context.SaveChangesAsync(cancellationToken);
+
+    return true;
+}
+
     }
 }

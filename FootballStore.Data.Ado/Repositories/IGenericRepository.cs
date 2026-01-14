@@ -1,3 +1,4 @@
+// Описує універсальний інтерфейс репозиторію з CRUD-операціями для роботи з будь-якою сутністю
 using System.Collections.Generic;
 
 namespace FootballStore.Data.Ado

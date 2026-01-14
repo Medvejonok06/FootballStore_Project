@@ -1,3 +1,4 @@
+// Створює фабрику для EF Core, щоб інструменти дизайну могли створювати контекст бази даних під час міграцій та інших операцій у режимі розробки
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using Npgsql;

@@ -1,7 +1,9 @@
+// Визначає інтерфейс універсального асинхронного репозиторію для EF Core з базовими CRUD-операціями, фільтрацією через специфікації,
+// підвантаженням пов’язаних даних та доступом до DbContext
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore.Query;
 using FootballStore.Data.Ef.Entities;
-using FootballStore.Data.Ef.Specifications; // <-- Потрібен для Specification Pattern
+using FootballStore.Data.Ef.Specifications;
 
 namespace FootballStore.Data.Ef.Repositories
 {

@@ -1,3 +1,5 @@
+//Для налаштування і запуску додатку: підключаються бази даних, сервіси, логування, валідація, MediatR (CQRS + Pipeline),
+//Swagger і middleware, після чого запускається сервер
 using FootballStore.Data.Ef;
 using FootballStore.Data.Ef.Repositories;
 using FootballStore.Services;
@@ -12,7 +14,7 @@ using Serilog.Enrichers;
 using Serilog.Events;
 using System.Reflection;
 using FootballStore.Api.Middleware;
-using MediatR; // <-- НОВИЙ USING для CQRS/MediatR
+using MediatR;
 
 // 1. НАЛАШТУВАННЯ SERILOG (Логування - 1.00 бал)
 Log.Logger = new LoggerConfiguration()
@@ -26,14 +28,14 @@ var builder = WebApplication.CreateBuilder(args);
 // Інтеграція Serilog з хостом
 builder.Host.UseSerilog(); 
 
-// --- Конфігурація EF Core та PostgreSQL ---
+//Конфігурація EF Core та PostgreSQL
 var connectionString = builder.Configuration.GetConnectionString("PostgresConnection") ?? 
                        "Host=localhost;Database=football_db_ef;Username=postgres;Password=12345"; 
 
-// --- Реєстрація Сервісів ---
+//Реєстрація Сервісів
 builder.Services.AddControllers(options =>
 {
-    // Централізована обробка помилок валідації (ProblemDetails - 2.00 балів)
+    //Централізована обробка помилок валідації (ProblemDetails - 2.00 бали)
     options.Filters.Add<ValidationExceptionMiddleware>(); 
 });
 
@@ -53,26 +55,26 @@ builder.Services.AddFluentValidationAutoValidation();
 // Реєстрація всіх валідаторів з шару Services (де знаходиться ProductCreateDtoValidator)
 builder.Services.AddValidatorsFromAssembly(typeof(ProductCreateDtoValidator).Assembly);
 
-// 4. MediatR (CQRS, патерн Mediator - 0.50 балів)
+// 4. MediatR (CQRS, патерн Mediator - 0.50 бала)
 builder.Services.AddMediatR(cfg => 
 {
     // Реєстрація всіх Command/Query/Handler з шару Services
     cfg.RegisterServicesFromAssembly(typeof(ProductService).Assembly); 
     
-    // Реєстрація CQRS пайплайна валідації (Validation with MediatR Pipeline - 2.00 балів)
+    // Реєстрація CQRS пайплайна валідації (Validation with MediatR Pipeline - 2.00 бали)
     cfg.AddOpenBehavior(typeof(ValidationPipelineBehavior<,>));
 });
 
 // 5. Реєстрація Repositories та Services
 builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
 builder.Services.AddScoped<IProductService, ProductService>(); 
-// Повторна реєстрація Pipeline Behavior як IPipelineBehavior, оскільки MediatR не завжди реєструє його автоматично
+//Повторна реєстрація Pipeline Behavior як IPipelineBehavior, оскільки MediatR не завжди реєструє його автоматично
 builder.Services.AddScoped(typeof(IPipelineBehavior<,>), typeof(ValidationPipelineBehavior<,>)); 
 
 
 var app = builder.Build();
 
-// --- АВТОМАТИЧНЕ ЗАСТОСУВАННЯ МІГРАЦІЙ (1.00 бал) ---
+//АВТОМАТИЧНЕ ЗАСТОСУВАННЯ МІГРАЦІЙ (1.00 бал)
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
@@ -88,7 +90,7 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
-// --- Middleware ---
+//Middleware
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();

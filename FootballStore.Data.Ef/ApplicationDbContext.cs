@@ -1,3 +1,4 @@
+// Налаштовує EF Core DbContext для всіх сутностей, визначає зв’язки, ключі, індекси, конфігурацію через Fluent API та початкові дані (seeding) для бд
 using Microsoft.EntityFrameworkCore;
 using FootballStore.Data.Ef.Entities;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;

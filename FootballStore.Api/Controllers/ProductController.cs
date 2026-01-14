@@ -1,13 +1,8 @@
+// Приймає HTTP-запити для продуктів і передає їх у бізнес-логіку через MediatR, повертаючи відповідь
+
 using MediatR;
 using FootballStore.Services.DTOs;
 using Microsoft.AspNetCore.Mvc;
-
-// ВИПРАВЛЕНО: Видаляємо using, які викликають CS0234:
-// using FootballStore.Services.Features.Products.Queries;
-// using FootballStore.Services.Features.Products.Commands;
-
-// Тепер ми будемо використовувати повні імена класів або додавати коректні using,
-// якщо ви не створили GetProductByIdQuery.
 
 namespace FootballStore.Api.Controllers
 {
@@ -62,6 +57,43 @@ namespace FootballStore.Api.Controllers
                 return NotFound();
             }
             return Ok(product);
+        }
+        [HttpPut("{id}")]
+        public async Task<IActionResult> UpdateProduct(
+            int id,
+            [FromBody] ProductUpdateDto dto,
+            CancellationToken cancellationToken)
+        {
+            var result = await _mediator.Send(
+                new FootballStore.Services.Features.Products.Commands.UpdateProductCommand
+        {
+            Id = id,
+            Dto = dto
+        },
+                cancellationToken);
+
+            if (result == null)
+                return NotFound();
+
+            return Ok(result);
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteProduct(
+            int id,
+            CancellationToken cancellationToken)
+        {
+            var success = await _mediator.Send(
+                new FootballStore.Services.Features.Products.Commands.DeleteProductCommand
+        {
+        Id = id
+        },
+                cancellationToken);
+
+            if (!success)
+             return NotFound();
+
+         return NoContent(); // 204
         }
     }
 }

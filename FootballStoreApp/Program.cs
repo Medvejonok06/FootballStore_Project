@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿// Налаштовує три бази даних, створює схеми, додає початкові дані та демонструє CRUD і бізнес-логіку із замовленнями з логуванням у MongoDB
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using FootballStoreApp.Data;
 using FootballStoreApp.Models;

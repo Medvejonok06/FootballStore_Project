@@ -1,3 +1,4 @@
+//Для автоматичної перевірки всіх команд і запитів через FluentValidation перед їх виконанням у MediatR і зупинки виконання, якщо є помилки
 using FluentValidation;
 using MediatR;
 

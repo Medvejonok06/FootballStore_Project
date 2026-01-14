@@ -1,3 +1,4 @@
+// Реалізує MediatR Pipeline для автоматичної валідації команд і запитів через FluentValidation перед їх обробкою
 using FluentValidation;
 using MediatR;
 using System.Collections.Generic;

@@ -1,4 +1,5 @@
-using System; // Додаємо, оскільки IDisposable знаходиться тут
+// Визначає інтерфейс Unit of Work, який об’єднує репозиторії та керує транзакціями для узгодженого збереження змін у базі даних
+using System;
 using System.Threading.Tasks;
 
 namespace FootballStore.Data.Ado

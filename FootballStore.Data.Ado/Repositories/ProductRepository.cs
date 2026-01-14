@@ -1,3 +1,4 @@
+// Реалізує репозиторій продуктів з використанням Dapper, забезпечуючи CRUD-операції та пошук продукту в PostgreSQL через безпечні асинхронні SQL-запити
 using Dapper;
 using FootballStore.Data.Ado;
 using Npgsql;

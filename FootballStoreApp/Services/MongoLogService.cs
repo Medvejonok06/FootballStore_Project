@@ -1,3 +1,4 @@
+// Реалізує сервіс для збереження та підрахунку логів у MongoDB, включно з можливістю групувати їх за рівнем (Error, Info, Warning)
 using MongoDB.Driver;
 using FootballStoreApp.Models;
 using System.Threading.Tasks;

@@ -1,3 +1,4 @@
+// Описує модель продукту з основними властивостями, які зберігають інформацію про товари в магазині
 namespace FootballStoreApp.Models
 {
     public class Product

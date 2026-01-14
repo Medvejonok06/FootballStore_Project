@@ -1,3 +1,4 @@
+    // Реалізує CQRS-запит для отримання всіх продуктів та його обробник, який через сервіс повертає список ProductDto
     using MediatR;
     using FootballStore.Services.DTOs;
     using System.Collections.Generic;

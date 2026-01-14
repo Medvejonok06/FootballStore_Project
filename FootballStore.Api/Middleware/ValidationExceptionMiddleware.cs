@@ -1,4 +1,5 @@
-using FluentValidation;
+//Для перехоплення помилок валідації і повертання помилки
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 

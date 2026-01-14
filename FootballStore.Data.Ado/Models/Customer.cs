@@ -1,3 +1,4 @@
+//Описує модель даних для клієнта
 namespace FootballStore.Data.Ado.Models
 {
     public class Customer

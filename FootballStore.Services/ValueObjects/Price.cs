@@ -1,3 +1,4 @@
+// Реалізує Value Object для ціни, який зберігає значення і валюту, забезпечує валідацію та порівняння екземплярів, а також підтримує серіалізацію для MongoDB
 using MongoDB.Bson.Serialization.Attributes;
 using System.Collections.Generic;
 using System.Linq;

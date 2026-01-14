@@ -1,3 +1,4 @@
+// Описує EF Core-сутність продукту з ключами, обмеженнями та зв’язками, яка використовується ORM для збереження і читання даних з бази
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Collections.Generic;

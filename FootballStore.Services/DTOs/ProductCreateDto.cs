@@ -1,3 +1,4 @@
+// Визначає DTO для створення продукту, тобто об’єкт, який використовується у POST-запитах для передачі даних про новий продукт
 using System.ComponentModel.DataAnnotations;
 
 namespace FootballStore.Services.DTOs

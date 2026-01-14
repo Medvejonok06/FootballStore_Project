@@ -1,3 +1,4 @@
+// Реалізує CQRS-команду для створення продукту, її обробник, який викликає сервіс для додавання продукту, та валідатор для перевірки коректності даних
 using MediatR;
 using FootballStore.Services.DTOs;
 using FluentValidation;

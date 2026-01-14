@@ -1,3 +1,5 @@
+// Налаштовує контекст EF Core для локальної БД програми, визначає таблиці Products, Orders, OrderItems,
+//ігнорує властивість Customer (бо вона в іншій базі) та конфігурує зв’язки й обмеження для продуктів та замовлень
 using Microsoft.EntityFrameworkCore;
 using FootballStoreApp.Models;
 

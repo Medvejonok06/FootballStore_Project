@@ -1,3 +1,4 @@
+// Налаштовує окремий контекст EF Core для Oracle БД, який містить тільки таблицю Customers, і задає її назву у верхньому регістрі для сумісності з Oracle
 using Microsoft.EntityFrameworkCore;
 using FootballStoreApp.Models;
 

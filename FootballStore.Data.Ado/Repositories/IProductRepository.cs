@@ -1,3 +1,4 @@
+// Визначає контракт репозиторію для продуктів, розширюючи CRUD-операції та додаючи метод пошуку продукту за назвою
 using System.Threading;
 using FootballStore.Data.Ado.Models;
 

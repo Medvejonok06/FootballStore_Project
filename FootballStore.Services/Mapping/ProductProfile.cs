@@ -1,3 +1,4 @@
+// Налаштовує AutoMapper для перетворення між сутністю Product і DTO (ProductDto для читання та ProductCreateDto для створення)
 using AutoMapper;
 using FootballStore.Data.Ef.Entities;
 using FootballStore.Services.DTOs;

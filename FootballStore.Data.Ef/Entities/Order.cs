@@ -1,3 +1,4 @@
+// Описує EF Core-сутність замовлення з ключем, датою, сумою та зв’язком із клієнтом і позиціями замовлення для роботи з базою даних
 using System.ComponentModel.DataAnnotations;
 
 namespace FootballStore.Data.Ef.Entities

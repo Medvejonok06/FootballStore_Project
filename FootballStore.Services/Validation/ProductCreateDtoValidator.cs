@@ -1,3 +1,4 @@
+// Реалізує валідацію DTO для створення продукту, перевіряючи назву, ціну та кількість на складі через FluentValidation
 using FluentValidation;
 using FootballStore.Services.DTOs;
 using Microsoft.EntityFrameworkCore;

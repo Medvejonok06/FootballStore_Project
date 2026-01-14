@@ -1,3 +1,4 @@
+// Описує сутність позиції замовлення з композитним ключем, яка зв’язує замовлення з продуктом і зберігає кількість та ціну для EF Core
 namespace FootballStore.Data.Ef.Entities
 {
     public class OrderItem

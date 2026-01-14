@@ -1,5 +1,6 @@
+// Описує EF Core-сутність клієнта з ключами та зв’язками, яка використовується ORM для створення таблиці та роботи з даними в базі
 using System.ComponentModel.DataAnnotations;
-using System.Collections.Generic; // Додано для ICollection
+using System.Collections.Generic;
 
 namespace FootballStore.Data.Ef.Entities
 {

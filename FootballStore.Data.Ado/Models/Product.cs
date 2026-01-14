@@ -1,3 +1,4 @@
+//Описує модель даних для продукту
 namespace FootballStore.Data.Ado.Models
 {
     public class Product

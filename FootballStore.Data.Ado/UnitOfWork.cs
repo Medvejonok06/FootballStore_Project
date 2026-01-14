@@ -1,3 +1,4 @@
+// Реалізує патерн Unit of Work, керуючи одним підключенням і транзакцією для кількох репозиторіїв, щоб усі зміни в базі даних виконувались узгоджено
 using Npgsql;
 using System.Data;
 using FootballStore.Data.Ado.Models;

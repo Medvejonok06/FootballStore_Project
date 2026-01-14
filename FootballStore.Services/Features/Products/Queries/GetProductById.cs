@@ -1,3 +1,4 @@
+// Реалізує CQRS-запит для отримання одного продукту за Id та його обробник, який через сервіс повертає відповідний ProductDto або null
 using MediatR;
 using FootballStore.Services.DTOs;
 
@@ -8,6 +9,24 @@ namespace FootballStore.Services.Features.Products.Queries
     {
         public int Id { get; init; }
     }
-    
-    // ПРИМІТКА: Handler для цього запиту потрібно створити, але зараз це не є блокером.
+
+    // QueryHandler
+    public class GetProductByIdQueryHandler 
+        : IRequestHandler<GetProductByIdQuery, ProductDto?>
+    {
+        private readonly IProductService _productService;
+
+        public GetProductByIdQueryHandler(IProductService productService)
+        {
+            _productService = productService;
+        }
+
+        public async Task<ProductDto?> Handle(
+            GetProductByIdQuery request,
+            CancellationToken cancellationToken)
+        {
+            return await _productService.GetProductByIdAsync(
+                request.Id, cancellationToken);
+        }
+    }
 }

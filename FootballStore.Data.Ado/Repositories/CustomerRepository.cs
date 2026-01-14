@@ -1,3 +1,5 @@
+//Для реалізації доступу до таблиці клієнтів у PostgreSQL, дозволяє безпечно отримувати клієнта за ID 
+//і додавати нового асинхронно через параметризовані запити
 using FootballStore.Data.Ado;
 using FootballStore.Data.Ado.Models;
 using Npgsql;

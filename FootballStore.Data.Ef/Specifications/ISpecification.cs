@@ -1,3 +1,4 @@
+// Визначає інтерфейс специфікації для патерну Specification, який описує критерій фільтрації даних у вигляді виразу (Expression)
 using System.Linq.Expressions;
 
 namespace FootballStore.Data.Ef.Specifications

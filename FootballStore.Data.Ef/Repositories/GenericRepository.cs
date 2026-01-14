@@ -1,3 +1,5 @@
+// Реалізує універсальний репозиторій для EF Core, забезпечуючи базові CRUD-операції, фільтрацію через специфікації та
+// можливість підвантаження пов’язаних даних (Eager/Explicit Loading)
 using FootballStore.Data.Ef.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Query;
